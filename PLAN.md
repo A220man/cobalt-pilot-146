@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-skeleton-init
+v1-info
 
 ## Roadmap
 
@@ -22,7 +22,7 @@ Implementation: `/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/featur
 
 ### v1-info — v1 API info endpoint
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - GET /v1/info returns JSON with service, version, and description
