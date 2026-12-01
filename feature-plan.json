@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "skeleton-init",
+  "current_feature": "v1-info",
   "features": [
     {
       "id": "skeleton-init",
@@ -21,7 +21,7 @@
     {
       "id": "v1-info",
       "title": "v1 API info endpoint",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "GET /v1/info returns JSON with service, version, and description",
         "Response includes service name 'cobalt-pilot-146'",
