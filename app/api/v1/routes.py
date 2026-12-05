@@ -22,3 +22,19 @@ async def info():
         "version": "v1",
         "description": "Open-source Grok Bot alternative with a virtual machine that bots can use"
     }
+
+VM_SPEC = {
+    "id": "vm-1",
+    "name": "default",
+    "cpu_cores": 1,
+    "memory_mb": 512,
+    "disk_mb": 2048,
+    "network": "isolated",
+    "state": "stopped",
+}
+
+
+@router.get("/vm")
+async def get_vm():
+    """Return the default virtual machine specification available to bots."""
+    return dict(VM_SPEC)
