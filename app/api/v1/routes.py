@@ -1,6 +1,31 @@
+import os
 from fastapi import APIRouter
 
 router = APIRouter(prefix="/v1", tags=["v1"])
+
+# Read description from README.md for /v1/info endpoint
+_README_PATH = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'README.md')
+with open(_README_PATH, 'r') as f:
+    _readme_content = f.read()
+# Extract the description line (the line after "Current version" and before the blockquote)
+# README structure: title, blank, "Current version: ...", blank, description, blockquote, maintainer
+_lines = _readme_content.splitlines()
+DESCRIPTION = ""
+in_description = False
+for line in _lines:
+    stripped = line.strip()
+    if stripped.startswith('Current version'):
+        in_description = True
+        continue
+    if stripped.startswith('>'):
+        in_description = False
+        continue
+    if in_description and stripped:
+        DESCRIPTION = stripped
+        break
+if not DESCRIPTION:
+    DESCRIPTION = "cobalt-pilot-146 information endpoint"
+
 
 @router.get("/status")
 async def status():
@@ -20,7 +45,7 @@ async def info():
     return {
         "service": "cobalt-pilot-146",
         "version": "v1",
-        "description": "Open-source Grok Bot alternative with a virtual machine that bots can use"
+        "description": DESCRIPTION
     }
 
 VM_SPEC = {
