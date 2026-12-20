@@ -1,6 +1,6 @@
 # cobalt-pilot-146 — Ryan Vo
 
-Current version: `1.5.0`.
+Current version: `1.6.0`.
 
 Open-source Grok Bot alternative with a virtual machine that bots can use.
 
