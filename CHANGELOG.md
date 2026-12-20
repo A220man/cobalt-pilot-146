@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.5.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -17,6 +21,7 @@ Partial code published for continued development. Known issues: STATUS.md.
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.1.1 — 2026-11-27
+- Code quality: extracted default description to module-level constant in app/api/v1/routes.py for improved maintainability
 
 - Added: /v1/info endpoint returning service info JSON
 

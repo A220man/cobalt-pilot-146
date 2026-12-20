@@ -2,6 +2,10 @@ import os
 from fastapi import APIRouter
 
 router = APIRouter(prefix="/v1", tags=["v1"])
+# Default description used when README parsing falls back
+DEFAULT_V1_INFO_DESCRIPTION = "cobalt-pilot-146 information endpoint"
+
+
 
 # Read description from README.md for /v1/info endpoint
 _README_PATH = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'README.md')
@@ -24,7 +28,7 @@ for line in _lines:
         DESCRIPTION = stripped
         break
 if not DESCRIPTION:
-    DESCRIPTION = "cobalt-pilot-146 information endpoint"
+    DESCRIPTION = DEFAULT_V1_INFO_DESCRIPTION
 
 
 @router.get("/status")
