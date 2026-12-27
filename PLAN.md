@@ -34,3 +34,15 @@ Implementation: `/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/app/ap
 
 Tests: `/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/tests/test_v1_info.py`
 
+### v1-vm — v1 VM spec endpoint
+
+Status: done
+
+Acceptance:
+- GET /v1/vm returns JSON with virtual machine specification
+- Response includes id 'vm-1', name 'default', cpu_cores 1, memory_mb 512, disk_mb 2048, network 'isolated', state 'stopped'
+
+Implementation: `/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/app/api/v1/routes.py`
+
+Tests: `/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/tests/test_v1_info.py`
+
