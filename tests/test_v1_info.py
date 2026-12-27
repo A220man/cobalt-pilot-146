@@ -1,4 +1,4 @@
-"""Test for GET /v1/info endpoint."""
+"""Test for GET /v1/info and /v1/vm endpoints."""
 import json
 from fastapi.testclient import TestClient
 from app.main import app
@@ -37,3 +37,18 @@ def test_v1_info_has_description():
     body = response.json()
     assert "description" in body
     assert len(body["description"]) > 0
+
+
+def test_v1_vm_returns_spec():
+    """GET /v1/vm returns the virtual machine specification."""
+    response = client.get("/v1/vm")
+    assert response.status_code == 200
+    body = response.json()
+    assert isinstance(body, dict)
+    assert body["id"] == "vm-1"
+    assert body["name"] == "default"
+    assert body["cpu_cores"] == 1
+    assert body["memory_mb"] == 512
+    assert body["disk_mb"] == 2048
+    assert body["network"] == "isolated"
+    assert body["state"] == "stopped"

@@ -34,6 +34,21 @@
       "tests": [
         "/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/tests/test_v1_info.py"
       ]
+    },
+    {
+      "id": "v1-vm",
+      "title": "v1 VM spec endpoint",
+      "status": "done",
+      "acceptance": [
+        "GET /v1/vm returns JSON with virtual machine specification",
+        "Response includes id 'vm-1', name 'default', cpu_cores 1, memory_mb 512, disk_mb 2048, network 'isolated', state 'stopped'"
+      ],
+      "implementation": [
+        "/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/app/api/v1/routes.py"
+      ],
+      "tests": [
+        "/var/lib/alan-portfolio/workspaces/ryan/cobalt-pilot-146/tests/test_v1_info.py"
+      ]
     }
   ]
 }
