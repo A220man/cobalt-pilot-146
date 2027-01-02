@@ -52,3 +52,12 @@ def test_v1_vm_returns_spec():
     assert body["disk_mb"] == 2048
     assert body["network"] == "isolated"
     assert body["state"] == "stopped"
+
+def test_v1_info_description_from_readme():
+    """Response description comes from README and matches expected text."""
+    from app.api.v1.routes import DESCRIPTION, DEFAULT_V1_INFO_DESCRIPTION
+    response = client.get("/v1/info")
+    body = response.json()
+    # Description should be the extracted README text, not the default
+    assert body["description"] == DESCRIPTION
+    assert body["description"] == "Open-source Grok Bot alternative with a virtual machine that bots can use."
